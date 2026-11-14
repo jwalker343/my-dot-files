@@ -83,3 +83,19 @@ flushdns () {
 
   echo "Flushed the DNS Cache!"
 }
+
+
+#   claude: Makes claude always launch inside tmux.
+#   -------------------------------------------------------------------
+claude() {
+  # Wrap only interactive top-level launches; subcommands and -p must stay plain for pipes/scripts.
+  if [[ -z $TMUX && -z $CLAUDECODE && -z $CLAUDE_NO_TMUX && -t 0 && -t 1 ]] \
+      && (( $+commands[tmux] )) \
+      && [[ -z $1 || $1 == -* ]] \
+      && (( ! ${@[(I)(-p|--print)]} )); then
+    local name="claude-${${PWD:t}//[.:]/-}-$$"
+    tmux new-session -s "$name" -c "$PWD" -- "${commands[claude]}" "$@"
+  else
+    command claude "$@"
+  fi
+}
