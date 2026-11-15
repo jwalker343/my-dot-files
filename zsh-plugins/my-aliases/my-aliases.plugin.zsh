@@ -1,3 +1,6 @@
+# Skip in Claude Code's shell: these aliases shadow core commands (ls, cat, cp, mv)
+[[ -n $CLAUDECODE ]] && return
+
 # =========================================================================== #
 #                                General Aliases                              #
 # =========================================================================== #
@@ -62,7 +65,7 @@ fi
 
 #   showa: to remind yourself of an alias (given some part of it)
 #   -------------------------------------------------------------------
-showa () { alias | grep $@ }
+showa () { alias | grep "$@" }
 
 #   mcd: Make a new directory and jump inside it
 #   -------------------------------------------------------------------
@@ -73,12 +76,18 @@ mcd () { mkdir -p "$1" && cd "$1"; }
 #   -------------------------------------------------------------------
 flushdns () {
 
-  if [[ $OSTYPE == "linux"* ]]; then
-    sudo killall -HUP mDNSResponder
-    sudo killall mDNSResponderHelper
+  if [[ $OSTYPE == "darwin"* ]]; then
     sudo dscacheutil -flushcache
-  elif [[ $OSTYPE == "darwin"* ]]; then
-    sudo systemd-resolve --flush-caches
+    sudo killall -HUP mDNSResponder
+  elif [[ $OSTYPE == "linux"* ]]; then
+    if (( $+commands[resolvectl] )); then
+      sudo resolvectl flush-caches
+    else
+      sudo systemd-resolve --flush-caches
+    fi
+  else
+    echo "flushdns: unsupported OS: $OSTYPE" >&2
+    return 1
   fi
 
   echo "Flushed the DNS Cache!"
