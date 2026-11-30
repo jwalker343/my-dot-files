@@ -1,5 +1,5 @@
 # Skip in Claude Code's shell: these aliases shadow core commands (ls, cat, cp, mv)
-[[ -n $CLAUDECODE ]] && return
+[[ -n $CLAUDECODE || -n $OPENCODE || -n $AGENT ]] && return
 
 # =========================================================================== #
 #                                General Aliases                              #
