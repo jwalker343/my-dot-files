@@ -1,0 +1,26 @@
+{
+  "enabledPlugins": {
+    "tmux@my-plugins": true,
+    "optimize-prompt@my-plugins": true,
+    "discuss@my-plugins": true,
+    "style@claude-style": true,
+    "wsl-notify@my-plugins": true,
+    "adhd-style@my-plugins": true
+  },
+  "extraKnownMarketplaces": {
+    "my-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "jwalker343/claude-plugins"
+      },
+      "autoUpdate": true
+    },
+    "claude-style": {
+      "source": {
+        "source": "github",
+        "repo": "msetsma/claude-style"
+      }
+    }
+  },
+  "theme": "dark"
+}

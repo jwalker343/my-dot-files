@@ -10,6 +10,7 @@ ln -s ~/git/my-dot-files/.ssh-config ~/.ssh/config
 ln -s ~/git/my-dot-files/.p10k.zsh ~/.p10k.zsh
 ln -s ~/git/my-dot-files/lsd-config.yaml ~/.config/lsd/config.yaml
 ln -s ~/git/my-dot-files/delta-themes.gitconfig ~/.config/delta/themes.gitconfig
+ln -s ~/git/my-dot-files/claude-settings.json ~/.claude/settings.json
 
 # Per-machine git identity (never tracked in the repo)
 if [ ! -f ~/.gitconfig.local ]; then
